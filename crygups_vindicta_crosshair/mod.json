@@ -1,0 +1,8 @@
+{
+  "id": "crygup_vindicta_crosshair",
+  "name": "crygup's vindicta crosshair",
+  "fields": [
+    {"key": "reticle", "label": "Crosshair", "choices": ["Your crosshair", "Default dot", "No crosshair"]},
+    {"key": "charge", "label": "Charge", "choices": ["Line", "Hidden"]}
+  ]
+}

@@ -1,0 +1,7 @@
+*.vpk binary
+*.bin binary
+*.png binary
+# Some build scripts copy these files into the VPK byte for byte.
+*.js -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+*.patch text eol=lf

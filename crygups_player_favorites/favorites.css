@@ -1,0 +1,84 @@
+#FavoriteSection
+{
+    visibility: collapse;
+    flow-children: down;
+    width: 100%;
+}
+
+.FriendsCategory.HasFavoriteSection, .FriendsCategory.HasFavoriteSection #FavoriteSection
+{
+    visibility: visible;
+}
+
+.FriendsCategory.HasFavoriteSection .CategoryHeader
+{
+    visibility: collapse;
+}
+
+.FriendsCategory.HasFavoriteSection.HasFriends .CategoryHeader
+{
+    visibility: visible;
+}
+
+.FriendsCategory.HasFriends #FavoriteSection
+{
+    margin-top: 16px;
+}
+
+.FriendsCategory #FavoriteTitle
+{
+    horizontal-align: right;
+    width: 396px;
+    margin-top: 0px;
+    color: #e8bd78aa;
+}
+
+.FavoriteRows
+{
+    width: 100%;
+    flow-children: down;
+}
+
+.FavoriteRows .ListEntry
+{
+    horizontal-align: right;
+}
+
+#FavoriteFriendOffline
+{
+    visibility: collapse;
+    color: offWhite&44;
+    font-size: 14px;
+}
+
+.FriendFavoriteOffline #FavoriteFriendOffline
+{
+    visibility: visible;
+}
+
+.FriendFavoriteOffline #RichPresence
+{
+    visibility: collapse;
+}
+
+.FriendsCategory #FriendEntries .FavoriteShownElsewhere,
+.FriendsCategory.HasFriends.OnlyFavoriteRows
+{
+    visibility: collapse;
+}
+
+.FriendsCategory.HasFavoriteSection.OnlyFavoriteRows
+{
+    visibility: visible;
+}
+
+.FriendsCategory.HasFavoriteSection.OnlyFavoriteRows .CategoryHeader
+{
+    visibility: collapse;
+}
+
+.FriendsCategory.FavoritesAbove #FavoriteSection
+{
+    margin-top: 0px;
+    margin-bottom: 16px;
+}

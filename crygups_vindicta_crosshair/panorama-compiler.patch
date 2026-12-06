@@ -1,0 +1,70 @@
+diff --git a/Program.cs b/Program.cs
+index e2dee60..6e106e5 100644
+--- a/Program.cs
++++ b/Program.cs
+@@ -3,6 +3,7 @@ using System.Text;
+ using System.Text.RegularExpressions;
+ using System.Xml;
+ using System.Xml.Linq;
++using ValveKeyValue;
+ using ValveResourceFormat.ResourceTypes;
+ using ValveResourceFormat.Serialization.KeyValues;
+ 
+@@ -237,6 +238,7 @@ internal static class Program
+         using var kv3Stream = new MemoryStream(Utf8NoBom.GetBytes(kv3));
+         var doc = KVDocumentExtensions.ParseKV3(kv3Stream);
+ 
++        PreserveLayoutStrings(doc.Root);
+         var laco = new BinaryKV3(doc.Root, KV3IDLookup.Get("generic"))
+         {
+             Resource = null!,
+@@ -250,6 +252,19 @@ internal static class Program
+         WriteSource2Resource(output, PanoramaHeaderVersion, ("RED2", Array.Empty<byte>()), ("DATA", data), ("LaCo", lacoBytes.ToArray()));
+     }
+ 
++    private static void PreserveLayoutStrings(KVObject node)
++    {
++        if (!node.IsCollection && !node.IsArray)
++            return;
++
++        if (node.IsCollection && node.TryGetValue("name", out var value)
++            && value.ValueType == KVValueType.Boolean)
++            node["name"] = new KVObject(value.ToString() == "1" ? "true" : "false");
++
++        foreach (var child in node.Children)
++            PreserveLayoutStrings(child.Value);
++    }
++
+     private static void CompileTypeScript(string input, string output)
+     {
+         var source = File.ReadAllText(input, Utf8NoBom);
+@@ -747,7 +762,7 @@ internal static class Program
+             sb.AppendLine($"{Indent(depth + 1)}eType = {KvString("INCLUDE")}");
+             sb.AppendLine($"{Indent(depth + 1)}child =");
+             sb.AppendLine($"{Indent(depth + 1)}{{");
+-            sb.AppendLine($"{Indent(depth + 2)}eType = {KvString(compiledName.EndsWith("_c", StringComparison.OrdinalIgnoreCase) ? "REFERENCE_COMPILED" : "REFERENCE")}");
++            sb.AppendLine($"{Indent(depth + 2)}eType = {KvString((src.StartsWith("s2r://", StringComparison.OrdinalIgnoreCase) || compiledName.EndsWith("_c", StringComparison.OrdinalIgnoreCase)) ? "REFERENCE_COMPILED" : "REFERENCE")}");
+             sb.AppendLine($"{Indent(depth + 2)}name = {KvString(compiledName)}");
+             sb.AppendLine($"{Indent(depth + 1)}}}");
+             EmitSourceLineColumn(sb, element, depth + 1, rootMode: false);
+@@ -781,8 +796,9 @@ internal static class Program
+             sb.AppendLine($"{Indent(depth + 1)}name = {KvString(attribute.Name.LocalName)}");
+             sb.AppendLine($"{Indent(depth + 1)}child =");
+             sb.AppendLine($"{Indent(depth + 1)}{{");
+-            sb.AppendLine($"{Indent(depth + 2)}eType = {KvString("PANEL_ATTRIBUTE_VALUE")}");
+-            sb.AppendLine($"{Indent(depth + 2)}name = {KvString(attribute.Value)}");
++            var reference = attribute.Value.StartsWith("s2r://", StringComparison.OrdinalIgnoreCase);
++            sb.AppendLine($"{Indent(depth + 2)}eType = {KvString(reference ? "REFERENCE_COMPILED" : "PANEL_ATTRIBUTE_VALUE")}");
++            sb.AppendLine($"{Indent(depth + 2)}name = {KvString(reference ? NormalizeReferenceName(attribute.Value) : attribute.Value)}");
+             sb.AppendLine($"{Indent(depth + 1)}}}");
+             sb.AppendLine($"{Indent(depth)}}}");
+         }
+@@ -856,3 +872,8 @@ internal static class Program
+         }
+     }
+ }
++
++
++
++
++

@@ -1,0 +1,18 @@
+#circular_progress_container #CrygupChargeLine
+{
+    width: 60px;
+    height: 4px;
+    horizontal-align: center_nopixelsnap;
+    vertical-align: bottom;
+    visibility: collapse;
+}
+
+#CrygupChargeTrack, #CrygupChargeFill { width: 100%; height: 100%; }
+#CrygupChargeTrack { background-color: #101704e0; }
+#CrygupChargeFill { background-color: #92CD38; }
+/* During cooldown, the native width is the time left. Cover that part on the right. */
+.CrygupCooldown #CrygupChargeTrack { background-color: #92CD38; }
+.CrygupCooldown #CrygupChargeFill { horizontal-align: right; background-color: #101704; }
+.CrygupReplaceCharge #circular_progress,
+.CrygupReplaceCharge #circular_progress_backer { opacity: 0; }
+.CrygupChargeLine .active #circular_progress_container #CrygupChargeLine { visibility: visible; }

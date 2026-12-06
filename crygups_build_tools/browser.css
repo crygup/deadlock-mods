@@ -1,0 +1,66 @@
+#BuildToolsEye {
+    width: 40px;
+    height: 40px;
+    margin-right: 6px;
+    background-image: url("s2r://panorama/images/icons/icon_eye_disabled.vsvg");
+    background-size: 28px 20px;
+    background-position: center;
+    background-repeat: no-repeat;
+    wash-color: offWhite;
+    saturation: 0;
+    opacity: 0.65;
+}
+#BuildToolsEye:hover { opacity: 1; }
+.ToolsHidden #BuildToolsEye { background-image: url("s2r://panorama/images/icons/icon_eye.vsvg"); }
+CitadelHeroBuildsSelector .ToolsTab, #BuildToolsShelf { visibility: collapse; }
+CitadelHeroBuildsSelector.ToolsHidden .HeroSelectorTab { visibility: collapse; }
+CitadelHeroBuildsSelector.ToolsHidden .ToolsTab { visibility: visible; }
+CitadelHeroBuildsSelector.ToolsHidden #HeroBuildList,
+CitadelHeroBuildsSelector.ToolsHidden #HeroBuildListLoading,
+CitadelHeroBuildsSelector.ToolsHidden #PublishBuildContainer,
+CitadelHeroBuildsSelector.ToolsHidden #BuildDetails,
+#HeroBuildList .HeroBuildListItem.ToolsFiltered:not(.Favorite) { visibility: collapse; }
+CitadelHeroBuildsSelector.ToolsHidden #BuildToolsShelf {
+    visibility: visible;
+    flow-children: down;
+    width: 100%;
+    height: 100%;
+}
+#BuildToolsNotice { color: offWhite; padding: 8px 20px; font-size: 18px; }
+#BuildToolsList {
+    flow-children: down;
+    overflow: squish scroll;
+    width: 100%;
+    height: fill-parent-flow(1.0);
+}
+CitadelHeroBuildsSelector.ToolsHidden .HeroSelectorHeader .ToolsTab .tab_bg { visibility: collapse; }
+CitadelHeroBuildsSelector.ToolsHidden .HeroSelectorHeader .ToolsTab .TabLabel { color: offWhite; }
+CitadelHeroBuildsSelector.ToolsHidden .HeroSelectorHeader .ToolsTab .tab_icon { wash-color: deadlockGreen; }
+CitadelHeroBuildsSelector.ToolsHidden .HeroSelectorHeader .ToolsTab.ToolsSelected .tab_bg { visibility: visible; }
+CitadelHeroBuildsSelector.ToolsHidden .HeroSelectorHeader .ToolsTab.ToolsSelected .TabLabel { color: offBlack; }
+CitadelHeroBuildsSelector.ToolsHidden .HeroSelectorHeader .ToolsTab.ToolsSelected .tab_icon { wash-color: offBlack; }
+#BuildToolsBuilds .tab_icon { background-image: url("s2r://panorama/images/icons/icon_star.vsvg"); background-size: contain; }
+#BuildToolsPlayers .tab_icon { background-image: url("s2r://panorama/images/icons/icon_globe.vsvg"); background-size: contain; }
+.ToolsEntry, .ToolsEmpty {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 20px;
+}
+.ToolsEntry { flow-children: right; background-color: #ffffff08; }
+.ToolsEntry:hover { background-color: #ffffff16; }
+.ToolsEntry Label, .ToolsEntry CitadelUserName, .ToolsEmpty {
+    font-family: oracle;
+    font-size: 20px;
+    color: offWhite;
+    vertical-align: center;
+}
+.ToolsEntry CitadelAvatarImage { width: 26px; height: 26px; margin-right: 10px; vertical-align: center; }
+.ToolsEmpty { opacity: 0.6; }
+.ToolsNested { padding-left: 52px; }
+#BuildToolsOverlay { ignore-parent-flow: true; width: 100%; height: 100%; z-index: 8; }
+#BuildToolsDismiss { width: 100%; height: 100%; }
+#BuildToolsMenu { width: 330px; flow-children: down; padding: 4px; background-color: #1b1a18; }
+#BuildToolsMenu Button { width: 100%; padding: 7px 12px; }
+#BuildToolsMenu Button:hover { background-color: #ffffff19; }
+#BuildToolsMenu Button:disabled { opacity: 0.35; }
+#BuildToolsMenu Label { color: offWhite; font-size: 18px; font-family: sans; }

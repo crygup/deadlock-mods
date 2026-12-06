@@ -1,0 +1,7 @@
+{
+  "id": "crygup_player_favorites",
+  "name": "crygup's player favorites",
+  "fields": [
+    {"key": "position", "label": "Favorites position", "choices": ["Default", "Top", "Bottom"]}
+  ]
+}

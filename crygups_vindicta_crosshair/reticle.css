@@ -1,0 +1,10 @@
+#CrygupPlayerReticle #gun_data { visibility: visible; }
+
+.CrygupHideScopeDot #crosshair.minimal_crosshair .ability_element_gun,
+.CrygupHideScopeDot #crosshair .minimal_crosshair .ability_element_gun,
+.CrygupHideScopeDot .minimal_crosshair #crosshair .ability_element_gun,
+.CrygupHideScopeDot.minimal_crosshair #crosshair .ability_element_gun,
+.minimal_crosshair .CrygupHideScopeDot #crosshair .ability_element_gun
+{
+    visibility: collapse;
+}

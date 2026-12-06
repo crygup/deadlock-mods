@@ -1,0 +1,13 @@
+.CrygupScopeRoot { width: 100%; height: 100%; flow-children: none; }
+
+#CrygupPlayerReticle
+{
+    horizontal-align: center_nopixelsnap;
+    vertical-align: center_nopixelsnap;
+    visibility: collapse;
+}
+
+.CrygupOwnReticle .scoped #CrygupPlayerReticle,
+.CrygupOwnReticle.scoped #CrygupPlayerReticle,
+.scoped .CrygupOwnReticle #CrygupPlayerReticle { visibility: visible; }
+
